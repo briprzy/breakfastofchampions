@@ -1,0 +1,406 @@
+/* ── Reset & tokens ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #fdf8f2;
+  --card:         #ffffff;
+  --accent:       #e07226;
+  --accent-dark:  #c45e16;
+  --accent-light: #fff2e8;
+  --green:        #2d7a3a;
+  --green-bg:     #eaf5ec;
+  --text:         #1c1c1c;
+  --muted:        #6b6b6b;
+  --border:       #e6ddd2;
+  --radius:       14px;
+  --shadow:       0 2px 16px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.site-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+.site-header p {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ── Form card ──────────────────────────────────────── */
+.recipe-form {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+legend {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+/* ── Season pills ───────────────────────────────────── */
+.season-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Allergies grid ─────────────────────────────────── */
+.allergy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem 0.75rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.93rem;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Textarea ───────────────────────────────────────── */
+textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 0.75rem 1rem;
+  font-size: 0.93rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  resize: vertical;
+  transition: border-color 0.15s;
+  line-height: 1.5;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+
+textarea::placeholder { color: #b8b0a8; }
+
+/* ── Submit button ──────────────────────────────────── */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.submit-btn:hover:not(:disabled) { background: var(--accent-dark); }
+.submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+/* ── Spinner ────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error ──────────────────────────────────────────── */
+.error-box {
+  padding: 0.75rem 1rem;
+  background: #fff5f5;
+  border: 1px solid #ffc9c9;
+  border-radius: 9px;
+  color: #c0392b;
+  font-size: 0.9rem;
+}
+
+/* ── Recipe card ────────────────────────────────────── */
+.recipe-card {
+  margin-top: 2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Recipe header ──────────────────────────────────── */
+.recipe-header {
+  padding: 1.75rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #fff9f4 0%, #fff 60%);
+}
+
+.recipe-header h2 {
+  font-size: 1.55rem;
+  font-weight: 750;
+  line-height: 1.25;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+
+.recipe-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.protein-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--green-bg);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  border: 1px solid #c0e0c7;
+}
+
+.badge-icon { font-size: 0.9rem; }
+
+.meta-chip {
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: #f5f0eb;
+  padding: 0.22rem 0.65rem;
+  border-radius: 100px;
+}
+
+/* ── Recipe body ────────────────────────────────────── */
+.recipe-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  padding: 1.75rem 2rem;
+}
+
+@media (max-width: 500px) {
+  .recipe-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .ingredients-col { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
+}
+
+.ingredients-col,
+.instructions-col {
+  padding: 0;
+}
+
+.ingredients-col { padding-right: 1.5rem; border-right: 1px solid var(--border); }
+.instructions-col { padding-left: 1.5rem; }
+
+.ingredients-col h3,
+.instructions-col h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+/* Ingredients list */
+.ingredients-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ingredients-col li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.93rem;
+  line-height: 1.4;
+}
+
+.amount {
+  font-weight: 650;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.item-name { color: var(--text); }
+
+/* Instructions list */
+.instructions-col ol {
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.instructions-col li {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── Nutrition note ─────────────────────────────────── */
+.nutrition-note {
+  margin: 0 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.875rem;
+  color: #7a4010;
+  line-height: 1.5;
+}
+
+.note-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--accent);
+}
+
+/* ── Card footer ────────────────────────────────────── */
+.card-footer {
+  padding: 1.5rem 2rem 2rem;
+}
+
+.download-btn {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+}
+
+.download-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.reject-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.75rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.reject-btn:hover {
+  border-color: #c0392b;
+  color: #c0392b;
+  background: #fff5f5;
+}
